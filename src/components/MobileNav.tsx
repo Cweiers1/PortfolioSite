@@ -1,15 +1,25 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 const links: { label: string; href: string; cta?: boolean }[] = [
   { label: 'About',        href: '/#about' },
-  { label: 'Projects',     href: '/#projects' },
+  { label: 'Projects',     href: '/projects/' },
   { label: 'Blog',         href: '/blog' },
   { label: 'Contact',      href: '/#contact' },
   { label: 'Work with me', href: '/#contact', cta: true },
 ];
 
+const linkStyle = 'text-warm-white/80 hover:text-amber transition-colors aria-[current=page]:text-amber aria-[current=page]:underline decoration-2 underline-offset-[6px]';
+
 export default function MobileNav() {
   const [isOpen, setIsOpen] = useState(false);
+
+  const [currentHref, setCurrentHref] = useState<string>();
+
+  useEffect(() => {
+    const { pathname } = window.location;
+    if (pathname.startsWith('/blog')) setCurrentHref('/blog');
+    else if (pathname === '/projects/' || pathname === '/projects') setCurrentHref('/projects/');
+  }, []);
 
   const toggle = () => setIsOpen(prev => !prev);
   const close  = () => setIsOpen(false);
@@ -38,7 +48,12 @@ export default function MobileNav() {
                 {label}
               </a>
             ) : (
-              <a key={label} href={href} className="text-warm-white/80 hover:text-amber transition-colors">
+              <a
+                key={label}
+                href={href}
+                aria-current={href === currentHref ? 'page' : undefined}
+                className={linkStyle}
+              >
                 {label}
               </a>
             )
@@ -80,11 +95,12 @@ export default function MobileNav() {
             <a
               key={label}
               href={href}
+              aria-current={href === currentHref ? 'page' : undefined}
               onClick={close}
               className={
                 cta
                   ? 'bg-garnet hover:bg-garnet/85 text-warm-white text-sm font-medium py-2 px-4 rounded-lg mt-1 text-center transition-colors'
-                  : 'text-warm-white/80 hover:text-amber transition-colors text-sm font-medium py-2 block'
+                  : `${linkStyle} text-sm font-medium py-2 block`
               }
             >
               {label}
