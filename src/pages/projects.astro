@@ -1,0 +1,366 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const filters = ['All', 'Apps', 'Homelab', 'Automations', 'Tools'] as const;
+type Project = {
+  category: Lowercase<Exclude<typeof filters[number], 'All'>>;
+  title: string;
+  description: string;
+  stack: string[];
+  status: string;
+  state: 'running' | 'live' | 'early';
+  note: string;
+  source?: string;
+  post?: { href: string; label: string };
+};
+
+const projects: Project[] = [
+  {
+    category: 'homelab',
+    title: 'Homelab',
+    description: 'A Proxmox node, a Docker VM and a Raspberry Pi running around two dozen services my house uses every day: Home Assistant, Mealie, Paperless, Actual Budget, Uptime Kuma and more. Backups go to Proxmox Backup Server, and most services get private HTTPS over Tailscale with nothing open to the internet.',
+    stack: ['Proxmox', 'Docker Compose', 'Tailscale', 'Proxmox Backup Server'],
+    status: 'Running',
+    state: 'running',
+    note: 'Compose stacks for the Pi are public. The rest lives on the home network.',
+    source: 'https://github.com/Cweiers1/homelab',
+  },
+  {
+    category: 'automations',
+    title: 'The bots that run the house',
+    description: 'Small automations on a Linux VM: a weekly budget review posted to Discord, grocery pickup orders that turn into an inventory, an inbox triage pass, and a morning news podcast assembled from my RSS feeds with local text to speech.',
+    stack: ['Python', 'FastAPI', 'Miniflux', 'Kokoro TTS'],
+    status: 'Running daily',
+    state: 'running',
+    note: 'Each bot is a small service with a health check and a schedule. Writeups are in progress.',
+  },
+  {
+    category: 'automations',
+    title: 'Quarterly gym reimbursement',
+    description: "Mimicked the login flow of my gym's member portal in an Azure Function. Every quarter it downloads the invoice PDF and emails it off for reimbursement.",
+    stack: ['Azure Functions', 'Automation'],
+    status: 'Running quarterly',
+    state: 'running',
+    note: 'The blog post walks through the login flow.',
+    post: { href: '/blog/automating-my-quarterly-gym-reimbursement/', label: 'Read the writeup' },
+  },
+  {
+    category: 'tools',
+    title: 'Prediction market paper trader',
+    description: 'A bot that reads news feeds, searches for context, picks Kalshi markets and places paper bets against live prices in a local ledger. Every bet carries a written thesis and its sources, and the bot gets scored on calibration over time. No real money and no order API.',
+    stack: ['Python', 'Kalshi API', 'SQLite'],
+    status: 'Paper trades',
+    state: 'running',
+    note: 'A learning project about how markets price events. First test cycle has run.',
+  },
+  {
+    category: 'tools',
+    title: 'Copilot Context Generator',
+    description: 'A dependency-free Node script that walks a project and prints every text file into one Markdown document, with a directory tree, .gitignore handling and size limits, so a whole codebase fits into an LLM chat as a single prompt.',
+    stack: ['Node.js', 'CLI'],
+    status: 'Public',
+    state: 'running',
+    note: 'Used on real codebases. Skips ignored paths and caps files at 500 lines or 200 KB.',
+    source: 'https://github.com/Cweiers1/Node-Scripts',
+    post: { href: '/blog/packaging-codebases-for-copilot/', label: 'Blog post' },
+  },
+  {
+    category: 'tools',
+    title: 'This site',
+    description: 'The site you are reading. Astro 6 and Tailwind CSS 4, blog posts in Markdown, deployed to Cloudflare Pages on every push to master.',
+    stack: ['Astro', 'Tailwind CSS', 'Cloudflare Pages'],
+    status: 'Live',
+    state: 'live',
+    note: 'Source is public, including the old homepage.',
+    source: 'https://github.com/Cweiers1/PortfolioSite',
+  },
+];
+---
+
+<BaseLayout title="Projects" description="Things Cass Weiers builds and runs: self-hosted apps, homelab automation and small tools.">
+  <section class="page-head bg-dark-olive text-warm-white">
+    <div class="wrap">
+      <p class="kicker">Projects</p>
+      <h1>Things I build and run myself.</h1>
+      <p class="lede">Most of these started with a problem in my own house, then turned into something I kept. A few run on servers here at home, a couple are small tools for other people, and one is still taking shape. Screenshots and links get added as projects become presentable.</p>
+    </div>
+  </section>
+
+  <section class="index wrap" aria-label="Project list">
+    <div class="index-head">
+      <div class="filters" role="group" aria-label="Filter projects">
+        {filters.map(label => (
+          <button type="button" data-filter={label.toLowerCase()} aria-pressed={label === 'All' ? 'true' : 'false'}>
+            {label}
+          </button>
+        ))}
+      </div>
+      <p id="count" aria-live="polite">{projects.length + 1} projects</p>
+    </div>
+
+    <ol class="projects">
+      <li class="project featured bg-dark-olive text-warm-white" data-tags="apps">
+        <div>
+          <p class="kicker"><span aria-hidden="true">01 · </span>Featured project</p>
+          <h2>Nibble</h2>
+          <p class="desc">A food tracker that is also a small game. Photograph a meal, check the estimate against an open nutrition database, and every log feeds XP, gold, daily quests and a cat named Mochi who reacts to what you eat.</p>
+          <p class="desc">Under it: FastAPI and SQLite, a token API and an MCP server so an AI agent can log lunch for you, and a setup built to self-host without phoning home. The code stays private while it takes shape. A shop and inventory are next.</p>
+          <ul class="tags">
+            {['FastAPI', 'SQLite', 'MCP server', 'Vanilla JS PWA'].map(tag => <li>{tag}</li>)}
+          </ul>
+        </div>
+        <div>
+          <div class="spec">
+            <h3>In the build</h3>
+            <ul>
+              <li>Photo logging with nutrition estimates you can edit</li>
+              <li>XP, gold and daily quests</li>
+              <li>Mochi, a layered SVG cat with moods, outfits and rooms</li>
+              <li>A token API and an MCP server for agents</li>
+              <li class="next">Next: shop, inventory and more species</li>
+            </ul>
+          </div>
+          <div class="meta">
+            <p class="status dev">In development</p>
+            <p class="meta-note">Private repo for now. Writeups will land on the blog as milestones ship.</p>
+          </div>
+        </div>
+      </li>
+
+      {projects.map((project, index) => (
+        <li class="project" data-tags={project.category}>
+          <span class="idx" aria-hidden="true">{String(index + 2).padStart(2, '0')}</span>
+          <div>
+            <h3>{project.source
+              ? <a href={project.source} target="_blank" rel="noopener noreferrer">{project.title}</a>
+              : project.title}</h3>
+            <p class="desc">{project.description}</p>
+            <ul class="tags">{project.stack.map(tag => <li>{tag}</li>)}</ul>
+          </div>
+          <div class="meta">
+            <p class:list={['status', project.state]}>{project.status}</p>
+            <p class="meta-note">{project.note}</p>
+            {project.source && <a href={project.source} target="_blank" rel="noopener noreferrer">Source on GitHub</a>}
+            {project.post && <a href={project.post.href}>{project.post.label}</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="closing bg-near-black text-warm-white">
+    <div class="wrap">
+      <h2>Working on something similar?</h2>
+      <p>If you have a question about anything on this page, or you are stuck on a build of your own, send me a note. I like talking about self-hosting and small tools.</p>
+      <a class="inline-flex items-center min-h-11 px-[1.6rem] py-3 rounded-lg bg-garnet hover:bg-garnet/85 text-sm font-medium" href="/contact/">Contact me</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const rows = document.querySelectorAll<HTMLElement>('.projects [data-tags]');
+  const count = document.getElementById('count')!;
+
+  buttons.forEach(button => {
+    button.addEventListener('click', () => {
+      const filter = button.dataset.filter!;
+      buttons.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      let visible = 0;
+      rows.forEach(row => {
+        row.hidden = filter !== 'all' && !row.dataset.tags!.split(' ').includes(filter);
+        if (!row.hidden) visible++;
+      });
+      count.textContent = visible + (visible === 1 ? ' project' : ' projects');
+    });
+  });
+</script>
+
+<style>
+  .wrap { max-width: 1080px; margin-inline: auto; padding-inline: 2rem; line-height: 1.65; }
+  .page-head {
+    padding: 5rem 0 6.25rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 60px), 0 100%);
+  }
+  .kicker, .spec h3, .status, .tags li {
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  .kicker {
+    margin-bottom: 1.4rem;
+    color: #efb855;
+    font-size: .68rem;
+    letter-spacing: .2em;
+  }
+  h1, h2, .project > div > h3 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 1.1;
+  }
+  h1 {
+    max-width: 15ch;
+    margin-bottom: 1.4rem;
+    font-size: clamp(2.6rem, 7.2vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: .005em;
+    text-wrap: balance;
+  }
+  .lede { max-width: 56ch; font-size: 1.0625rem; line-height: 1.75; color: rgba(245,240,232,.84); }
+
+  .index { padding-block: 3.6rem 5rem; }
+  .index-head, .filters, .tags { display: flex; flex-wrap: wrap; }
+  .index-head {
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2.6rem;
+  }
+  .filters { gap: .5rem; }
+  button {
+    cursor: pointer;
+    min-height: 44px;
+    padding-inline: 1.15rem;
+    border: 1px solid rgba(46,46,31,.22);
+    border-radius: 999px;
+    font-size: .82rem;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+  button:hover { border-color: rgba(46,46,31,.55); }
+  button[aria-pressed="true"] {
+    background: var(--color-near-black);
+    border-color: var(--color-near-black);
+    color: var(--color-warm-white);
+  }
+  button:focus-visible { outline: 2px solid var(--color-garnet); outline-offset: 3px; }
+  #count { color: rgba(46,46,31,.72); font-size: .82rem; letter-spacing: .03em; }
+
+  .project:not([hidden]) { display: grid; align-items: start; }
+  .project {
+    grid-template-columns: 3rem 1fr 15rem;
+    gap: 1.5rem 2rem;
+    padding-block: 2.2rem;
+    border-top: 1px solid rgba(46,46,31,.14);
+  }
+  .project:last-child { border-bottom: 1px solid rgba(46,46,31,.14); }
+  .idx {
+    padding-top: .5rem;
+    font-size: .7rem;
+    letter-spacing: .14em;
+    color: rgba(46,46,31,.72);
+    font-variant-numeric: tabular-nums;
+  }
+  .project > div > h3 {
+    margin-bottom: .45rem;
+    font-size: clamp(1.65rem, 3vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: .005em;
+  }
+  .project a:hover { color: var(--color-garnet); text-decoration-color: currentColor; }
+  .desc {
+    max-width: 58ch;
+    margin-bottom: 1rem;
+    color: rgba(46,46,31,.76);
+    font-size: .95rem;
+    line-height: 1.7;
+  }
+  .tags { gap: .4rem; }
+  .tags li {
+    background: rgba(78,79,40,.1);
+    color: var(--color-dark-olive);
+    border-radius: 999px;
+    padding: .25rem .65rem;
+    font-size: .64rem;
+    letter-spacing: .13em;
+  }
+  .meta { display: flex; flex-direction: column; gap: .75rem; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .68rem;
+    letter-spacing: .14em;
+    color: rgba(46,46,31,.8);
+  }
+  .status::before, .spec li::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+  }
+  .running::before { background: var(--color-dark-olive); }
+  .dev::before, .spec .next::before { background: var(--color-amber); }
+  .early::before { background: rgba(46,46,31,.3); }
+  .live::before { background: var(--color-garnet); }
+  .meta-note { font-size: .8rem; line-height: 1.55; color: rgba(46,46,31,.7); }
+  .meta a {
+    align-self: flex-start;
+    font-size: .82rem;
+    font-weight: 500;
+    text-decoration: underline rgba(46,46,31,.35);
+    text-underline-offset: 4px;
+  }
+  .meta a + a { margin-top: -.45rem; }
+
+  .featured {
+    grid-template-columns: 1.35fr .95fr;
+    gap: clamp(1.75rem, 4vw, 3rem);
+    padding: clamp(1.75rem, 4vw, 3.25rem);
+    margin-bottom: 2.75rem;
+    border: none;
+  }
+  .featured .kicker { margin-bottom: 1.1rem; }
+  .featured h2 {
+    margin-bottom: 1rem;
+    font-size: clamp(2.8rem, 5.5vw, 4.25rem);
+    font-weight: 400;
+    line-height: 1;
+  }
+  .featured .desc {
+    max-width: 54ch;
+    margin-bottom: .85rem;
+    font-size: 1rem;
+    color: rgba(245,240,232,.88);
+  }
+  .featured .desc:last-of-type { margin-bottom: 1.4rem; }
+  .featured .tags li { background: rgba(245,240,232,.1); color: rgba(245,240,232,.78); }
+  .spec { border: 1px solid rgba(245,240,232,.2); padding: 1.4rem 1.5rem 1.55rem; }
+  .spec h3 { margin-bottom: 1rem; color: #efb855; font-size: .66rem; letter-spacing: .18em; }
+  .spec ul { display: grid; gap: .6rem; }
+  .spec li {
+    display: flex;
+    align-items: baseline;
+    gap: .7rem;
+    font-size: .88rem;
+    line-height: 1.5;
+    color: rgba(245,240,232,.88);
+  }
+  .spec li::before { width: 5px; height: 5px; background: rgba(245,240,232,.45); }
+  .featured .meta { margin-top: 1.5rem; }
+  .featured .status { color: rgba(245,240,232,.92); }
+  .featured .meta-note, .spec .next { color: rgba(245,240,232,.72); }
+
+  .closing { padding-block: 5rem; }
+  .closing h2 { margin-bottom: 1rem; font-size: clamp(2rem, 4.5vw, 3.1rem); }
+  .closing p { max-width: 50ch; margin-bottom: 2rem; color: rgba(245,240,232,.8); }
+
+  @media (max-width: 860px) {
+    .project:not(.featured) { grid-template-columns: 2.25rem 1fr; gap: 1rem 1.25rem; }
+    .featured { grid-template-columns: 1fr; }
+    .project:not(.featured) .meta {
+      grid-column: 2;
+      flex-flow: row wrap;
+      align-items: center;
+      gap: .6rem 1.25rem;
+      margin-top: .25rem;
+    }
+    .meta a + a { margin-top: 0; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 1.25rem; }
+    .project:not(.featured) { grid-template-columns: 1fr; gap: .9rem; }
+    .idx { padding-top: 0; }
+    .project:not(.featured) .meta { grid-column: 1; }
+  }
+</style>
