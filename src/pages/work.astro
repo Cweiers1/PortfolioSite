@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Weiers Web Works" description="Websites and small automations for West Michigan businesses and nonprofits, by Cass Weiers at Weiers Web Works in Comstock Park.">
+  <div class="refresh">
+    <header class="compact textured on-dark">
+      <div class="wrap">
+        <p class="mono kicker">WEIERS WEB WORKS // WEST MICHIGAN</p>
+        <h1>Websites and <em>small&nbsp;automations,</em><br/> made locally.</h1>
+        <p class="lede">For small businesses and nonprofits around Grand Rapids. Built by Cass&nbsp;Weiers in Comstock Park.</p>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="copy">
+        <p>Weiers Web Works is the name I build under for local work. It is for West Michigan small businesses and nonprofits that need a clear, mobile-friendly website or a small automation that saves a few hours a month.</p>
+        <p>I build websites and simple automations. Packages and pricing are available on request.</p>
+        <a class="button" href="/contact/">Talk about a project</a>
+        <small>Usually replies within 1 to 2 business days.</small>
+        <a href="/projects/">← Back to my projects</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
+<style>
+  header h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); line-height: 1.05; }
+  .copy { max-width: 680px; margin: 0; padding-block: 4rem; }
+  .copy p { max-width: 62ch; margin-bottom: 1.2rem; text-wrap: pretty; }
+  small, .copy a:last-child { font: .78rem/1.65 var(--mono); }
+  small { display: block; margin: .8rem 0 2rem; }
+  .copy a:last-child { color: var(--olive); text-decoration: underline; text-underline-offset: .3em; }
+</style>

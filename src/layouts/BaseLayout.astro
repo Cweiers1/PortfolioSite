@@ -8,8 +8,8 @@ interface Props {
   description?: string;
 }
 
-const SITE_TITLE = 'Cass Weiers · Websites and Electronics';
-const SITE_DESCRIPTION = 'A web dev and maker based in Comstock Park.';
+const SITE_TITLE = 'Cass Weiers · Projects, homelab and small tools';
+const SITE_DESCRIPTION = 'Projects, homelab and writing from Comstock Park, Michigan.';
 
 const {
   title = SITE_TITLE,
@@ -38,7 +38,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Cass Weiers — Websites and Electronics" />
+    <meta property="og:image:alt" content="Cass Weiers: Things I build and run myself." />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -46,7 +46,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- Favicons — v3 option 2 spine-fan C -->
+    <!-- Favicons, v3 option 2 spine-fan C -->
     <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.ico" />
@@ -58,7 +58,7 @@ const ogImage = new URL('/og.png', Astro.site);
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=Inter:wght@300..600&display=swap" />
 
     <meta name="generator" content={Astro.generator} />
     <title>{fullTitle}</title>
@@ -71,3 +71,79 @@ const ogImage = new URL('/og.png', Astro.site);
     <Footer />
   </body>
 </html>
+
+<style is:global>
+  body {
+    --amber-soft: #EFB855;
+    --mono: 'IBM Plex Mono', monospace;
+  }
+  :is(nav, footer, .on-dark) :focus-visible { outline-color: var(--amber-soft); }
+  .refresh {
+    --cream: var(--color-warm-white);
+    --olive: var(--color-dark-olive);
+    --ink: var(--color-near-black);
+    --rule: rgba(46,46,31,.16);
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+  }
+  .refresh .wrap { max-width: 1120px; margin: auto; padding-inline: min(5vw, 2rem); }
+  .refresh .textured {
+    background: radial-gradient(#f5f0e819 1px, transparent 1.2px) 0 0/18px 18px var(--olive);
+    color: var(--cream);
+  }
+  .refresh .mono {
+    font: .72rem/1.6 var(--mono);
+    text-transform: uppercase;
+    letter-spacing: .14em;
+  }
+  .refresh .kicker { font-size: .7rem; letter-spacing: .18em; color: var(--olive); }
+  .refresh .on-dark .kicker {
+    color: var(--amber-soft);
+    display: flex;
+    gap: .6rem;
+    align-items: center;
+  }
+  .refresh header .kicker::before {
+    content: '';
+    flex: 0 0 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--color-garnet);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse { 50% { opacity: .45; box-shadow: 0 0 0 5px #8b1e3f55; } }
+  .refresh .compact { padding-block: 4rem; }
+  .refresh h1 {
+    font: 300 clamp(2.7rem,7vw,5rem)/1.1 Antonio, 'Arial Narrow', sans-serif;
+    text-transform: uppercase;
+    margin: 1.6rem 0 1.8rem;
+    text-wrap: balance;
+  }
+  .refresh h1 em { font-family: var(--font-display); text-transform: none; color: var(--amber-soft); }
+  .refresh h2 { font: 300 clamp(2.4rem,5vw,4rem)/1.08 var(--font-display); margin-top: .6rem; }
+  .refresh .lede { color: #f5f0e8d6; max-width: 54ch; font-size: 1.0625rem; text-wrap: pretty; }
+  .refresh .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 46px;
+    padding: .75rem 1.7rem;
+    border-radius: 6px;
+    background: var(--color-garnet);
+    color: var(--cream);
+    font: 500 .875rem/1.5 var(--mono);
+    transition: background .15s, transform .15s;
+  }
+  .refresh .button:hover { background: #a12549; transform: translateY(-1px); }
+  .refresh .bio { display: grid; grid-template-columns: minmax(240px,.8fr) 1.2fr; gap: 3rem; }
+  .refresh figure { padding-right: 10px; }
+  .refresh figure img { width: 100%; box-shadow: 10px 10px var(--olive); }
+  .refresh figcaption { margin-top: 1.6rem; }
+  .refresh figcaption::before { content: ''; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--amber-soft); margin-right: .7rem; }
+  .refresh .copy { font-size: 17px; color: #2e2e1fd1; }
+  .refresh .copy p { max-width: 58ch; margin-bottom: 1.4rem; text-wrap: pretty; }
+  @media (max-width:880px) { .refresh .bio { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior: auto; }
+    .refresh *, .refresh *::before, nav * { animation: none !important; transition: none !important; transform: none !important; }
+  }
+</style>

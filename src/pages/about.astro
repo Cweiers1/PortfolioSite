@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Ticker from '../components/Ticker.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const tools = {
+  FRONTEND: ['TypeScript', 'React', 'Tailwind CSS', 'Astro'],
+  'BACKEND & DATA': ['Node.js', 'REST APIs', 'Python', 'FastAPI', 'SQLite'],
+  'SELF-HOSTING': ['Linux', 'Proxmox', 'Docker Compose', 'Tailscale'],
+  TOOLING: ['Power Automate', 'Office Scripts', 'GitHub'],
+};
+---
+<BaseLayout title="About" description="About Cass Weiers, a web developer and homelab tinkerer in Comstock Park, Michigan.">
+  <div class="refresh">
+    <Ticker items={['Self-hosted apps', 'Homelab automation', 'Small tools', 'Grand Rapids, MI']} />
+    <header class="compact textured on-dark">
+      <div class="wrap">
+        <p class="mono kicker">ABOUT // CASS WEIERS</p>
+        <h1>Maker, <em>self-hoster,</em> web developer.</h1>
+        <p class="lede">I build websites, small tools and a homelab that runs most of my house.</p>
+      </div>
+    </header>
+    <div class="wrap">
+      <div class="bio">
+        <figure>
+          <img src="/profile.jpg" alt="Cass Weiers" loading="lazy" />
+          <figcaption class="mono">CASS // COMSTOCK PARK, MI</figcaption>
+        </figure>
+        <div class="copy">
+          <p>I'm Cass Weiers, a web developer and homelab tinkerer in Comstock Park, Michigan. I build websites and small automations for other people, and I run most of what I make on hardware at home.</p>
+          <p>Most of my projects start with a real annoyance: a backup that had never been restored, a budget review I kept doing by hand, a food log I wanted to be a little more fun. I write about the fixes on the blog, and the projects live on the projects page.</p>
+          <p>I like small tools that do one thing well, self-hosted software that does not phone home, and honest writeups about what broke.</p>
+          <aside class="mono status">
+            <h2>STATUS</h2>
+            <ul>
+              <li>Open to IT support and development roles</li>
+              <li>Currently building Nibble</li>
+              <li>Based in West Michigan</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+      <section>
+        <p class="mono kicker">TOOLS // IN USE</p>
+        <h2>What I work with.</h2>
+        <div class="tools">
+          {Object.entries(tools).map(([group, items]) => (
+            <div>
+              <h3 class="mono">{group}</h3>
+              <ul>{items.map(item => <li>{item}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+    <CtaBand />
+  </div>
+</BaseLayout>
+<style>
+  .bio, section { padding-block: 4.5rem; }
+  .status.mono { border: 1px solid #2e2e1f33; padding: 1.2rem 1.4rem; letter-spacing: .12em; max-width: 100%; }
+  .status h2 { font: inherit; color: var(--olive); margin: 0; }
+  .status li { display: flex; margin-top: .65rem; }
+  .status li::before { content: ''; flex: 0 0 7px; height: 7px; border-radius: 50%; background: var(--amber-soft); margin: .35rem .75rem 0 0; }
+  .status li:nth-child(2)::before { background: var(--olive); }
+  .status li:last-child::before { background: var(--color-garnet); }
+  section, h3 { border-top: 1px solid var(--rule); }
+  .tools { display: grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap: 1.5rem; margin-top: 2rem; }
+  .tools h3 { font-size: .62rem; color: var(--olive); padding-block: 1rem; }
+  .tools li { font-size: .92rem; border-bottom: 1px solid var(--rule); padding-block: .4rem; }
+</style>

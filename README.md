@@ -1,22 +1,18 @@
 # Cass Weiers
 
-Websites and simple automations for West Michigan.
+Projects, homelab notes and writing from Comstock Park, Michigan.
 
-Comstock Park / Grand Rapids
+Live at https://cassweiers.dev
 
-## Contact
+- `/` Home
+- `/projects/` Projects
+- `/about/` About
+- `/work/` Weiers Web Works
+- `/blog/` Writing
+- `/contact/` Contact
 
-Use the form on [cassweiers.dev/#contact](https://cassweiers.dev/#contact).
+Built with Astro 6, React, Tailwind CSS 4, @astrojs/sitemap and Node >=22.12.
 
-- LinkedIn: [linkedin.com/in/cass-weiers](https://www.linkedin.com/in/cass-weiers/)
-- GitHub: [github.com/Cweiers1](https://github.com/Cweiers1)
+Palette includes warm white #F5F0E8, near black #2E2E1F, dark olive #4E4F28, garnet #8B1E3F, amber #E8A838 and soft amber #EFB855.
 
-## Tech
-
-Astro 6, React, Tailwind CSS 4, `@astrojs/sitemap`. Node `>=22.12`.
-
-Live site palette: olive `#4E4F28`, amber `#E8A838`, warm white `#F5F0E8`, near-black `#2E2E1F`, CTA garnet `#8B1E3F`.
-
-## Screenshot
-
-![Homepage hero on cassweiers.dev](docs/readme-hero.png)
+[LinkedIn](https://www.linkedin.com/in/cass-weiers/) · [GitHub](https://github.com/Cweiers1)
