@@ -1,0 +1,19 @@
+---
+interface Props { showWorkLink?: boolean }
+const { showWorkLink = true } = Astro.props;
+---
+<section class="textured on-dark">
+  <div class="wrap">
+    <h2>Working on something similar?</h2>
+    <p>If you have a question about anything here, or you're stuck on a build of your own, send me a note.</p>
+    <a class="button" href="/contact/">Get in touch</a>
+    {showWorkLink && <div class="work">Need a website or automation for a West Michigan business? <a href="/work/">Weiers Web Works →</a></div>}
+  </div>
+</section>
+<style>
+  section { padding: 5rem 0; }
+  section h2 { font-size: clamp(2.2rem,4.5vw,3.4rem); margin: 0; }
+  p { max-width: 50ch; color: #f5f0e8d1; margin: 1rem 0 1.6rem; }
+  .work { margin-top: 2.5rem; padding-top: 1.4rem; border-top: 1px solid #f5f0e82e; font: .72rem/1.8 var(--mono); color: #f5f0e8c4; }
+  .work a { color: var(--amber-soft); text-decoration: underline; }
+</style>

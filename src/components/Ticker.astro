@@ -1,0 +1,19 @@
+---
+interface Props { items: string[] }
+const { items } = Astro.props;
+---
+<div class="ticker" aria-hidden="true">
+  <div class="fade">
+    <div class="track mono">
+      {[0,1].map(() => <div>{items.map(item => <span>{item}<i>●</i></span>)}</div>)}
+    </div>
+  </div>
+</div>
+<style>
+  .ticker { background: var(--ink); color: var(--amber-soft); }
+  .fade { overflow: hidden; mask-image: linear-gradient(90deg,transparent,black 3%,black 97%,transparent); }
+  .track.mono { display: flex; width: max-content; font-size: .68rem; letter-spacing: .16em; padding: .62rem 0; animation: scroll 34s linear infinite; }
+  .track div { white-space: nowrap; display: flex; min-width: 100vw; justify-content: space-around; }
+  i { font-style: normal; color: var(--color-garnet); margin-inline: 2.2rem; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+</style>

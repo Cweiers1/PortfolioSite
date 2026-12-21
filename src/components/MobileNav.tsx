@@ -1,11 +1,10 @@
 import { useEffect, useState } from 'react';
 
 const links: { label: string; href: string; cta?: boolean }[] = [
-  { label: 'About',        href: '/#about' },
-  { label: 'Projects',     href: '/projects/' },
-  { label: 'Blog',         href: '/blog' },
-  { label: 'Contact',      href: '/#contact' },
-  { label: 'Work with me', href: '/#contact', cta: true },
+  { label: 'Projects', href: '/projects/' },
+  { label: 'Writing', href: '/blog/' },
+  { label: 'About', href: '/about/' },
+  { label: 'Get in touch', href: '/contact/', cta: true },
 ];
 
 const linkStyle = 'text-warm-white/80 hover:text-amber transition-colors aria-[current=page]:text-amber aria-[current=page]:underline decoration-2 underline-offset-[6px]';
@@ -17,8 +16,8 @@ export default function MobileNav() {
 
   useEffect(() => {
     const { pathname } = window.location;
-    if (pathname.startsWith('/blog')) setCurrentHref('/blog');
-    else if (pathname === '/projects/' || pathname === '/projects') setCurrentHref('/projects/');
+    const section = '/' + pathname.split('/')[1] + '/';
+    setCurrentHref(links.find(link => !link.cta && link.href === section)?.href);
   }, []);
 
   const toggle = () => setIsOpen(prev => !prev);
@@ -60,7 +59,7 @@ export default function MobileNav() {
           ))}
         </div>
 
-        {/* Hamburger button — mobile only */}
+        {/* Hamburger button, mobile only */}
         <button
           onClick={toggle}
           className="sm:hidden text-warm-white p-2 -mr-2 rounded transition-all duration-150 active:scale-90 active:bg-warm-white/10"
@@ -80,9 +79,10 @@ export default function MobileNav() {
         </button>
       </div>
 
-      {/* Mobile dropdown — outer div is clip/animation shell only */}
+      {/* Mobile dropdown, outer div is clip/animation shell only */}
       <div
         id="mobile-nav-menu"
+        inert={!isOpen}
         className={[
           'sm:hidden overflow-hidden transition-[max-height,opacity] duration-200 ease-out',
           isOpen
